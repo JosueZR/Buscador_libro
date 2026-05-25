@@ -17,8 +17,7 @@ class BookSearchTest extends TestCase
         Cache::flush();
     }
 
-    /** @test */
-    public function home_page_returns_200(): void
+    public function test_home_page_returns_200(): void
     {
         Http::fake([
             'openlibrary.org/trending/*' => Http::response(['works' => []], 200),
@@ -29,8 +28,7 @@ class BookSearchTest extends TestCase
         $response->assertSee('BookFinder');
     }
 
-    /** @test */
-    public function search_with_query_returns_results_using_http_fake(): void
+    public function test_search_with_query_returns_results_using_http_fake(): void
     {
         Http::fake([
             'openlibrary.org/search.json*' => Http::response([
@@ -55,16 +53,14 @@ class BookSearchTest extends TestCase
         $response->assertSee('J.K. Rowling');
     }
 
-    /** @test */
-    public function search_without_query_returns_empty_results(): void
+    public function test_search_without_query_returns_empty_results(): void
     {
         $response = $this->withoutVite()->get(route('books.search'));
         $response->assertStatus(200);
         $response->assertSee('Buscar');
     }
 
-    /** @test */
-    public function book_detail_page_returns_200_using_http_fake(): void
+    public function test_book_detail_page_returns_200_using_http_fake(): void
     {
         Http::fake([
             'openlibrary.org/works/OL45804W.json' => Http::response([
@@ -80,8 +76,7 @@ class BookSearchTest extends TestCase
         $response->assertSee('Harry Potter y la Piedra Filosofal');
     }
 
-    /** @test */
-    public function book_detail_returns_404_for_failed_api_response(): void
+    public function test_book_detail_returns_404_for_failed_api_response(): void
     {
         Http::fake([
             'openlibrary.org/works/OL999999W.json' => Http::response([], 404),

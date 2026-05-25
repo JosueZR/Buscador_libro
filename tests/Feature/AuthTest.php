@@ -10,16 +10,16 @@ class AuthTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
-    public function register_page_is_accessible(): void
+
+    public function test_register_page_is_accessible(): void
     {
         $response = $this->withoutVite()->get(route('auth.register'));
         $response->assertStatus(200);
         $response->assertSee('Crear cuenta');
     }
 
-    /** @test */
-    public function user_can_register_with_valid_data(): void
+
+    public function test_user_can_register_with_valid_data(): void
     {
         $response = $this->withoutVite()->post(route('auth.register'), [
             'name'                  => 'Ana García',
@@ -32,8 +32,8 @@ class AuthTest extends TestCase
         $this->assertDatabaseHas('users', ['email' => 'ana@test.com']);
     }
 
-    /** @test */
-    public function user_can_login_with_correct_credentials(): void
+
+    public function test_user_can_login_with_correct_credentials(): void
     {
         $this->withoutVite();
         $user = User::factory()->create(['password' => bcrypt('secret123')]);
@@ -47,8 +47,7 @@ class AuthTest extends TestCase
         $this->assertAuthenticatedAs($user);
     }
 
-    /** @test */
-    public function login_fails_with_wrong_password(): void
+    public function test_login_fails_with_wrong_password(): void
     {
         $this->withoutVite();
         $user = User::factory()->create(['password' => bcrypt('correct')]);

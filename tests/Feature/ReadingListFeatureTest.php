@@ -16,15 +16,13 @@ class ReadingListFeatureTest extends TestCase
         return User::factory()->create();
     }
 
-    /** @test */
-    public function reading_list_page_requires_auth(): void
+    public function test_reading_list_page_requires_auth(): void
     {
         $response = $this->withoutVite()->get(route('reading-list.index'));
         $response->assertRedirect(route('auth.login'));
     }
 
-    /** @test */
-    public function authenticated_user_can_view_reading_list(): void
+    public function test_authenticated_user_can_view_reading_list(): void
     {
         $user = $this->makeUser();
         $response = $this->withoutVite()->actingAs($user)->get(route('reading-list.index'));
@@ -32,8 +30,7 @@ class ReadingListFeatureTest extends TestCase
         $response->assertSee('Mi lista de lectura');
     }
 
-    /** @test */
-    public function user_can_add_book_to_list(): void
+    public function test_user_can_add_book_to_list(): void
     {
         $user = $this->makeUser();
 
@@ -51,8 +48,7 @@ class ReadingListFeatureTest extends TestCase
         ]);
     }
 
-    /** @test */
-    public function adding_duplicate_book_does_not_create_two_records(): void
+    public function test_adding_duplicate_book_does_not_create_two_records(): void
     {
         $user = $this->makeUser();
         $data = ['book_key' => '/works/OL1W', 'title' => 'Duplicate Book'];
@@ -63,8 +59,7 @@ class ReadingListFeatureTest extends TestCase
         $this->assertCount(1, ReadingList::where('user_id', $user->id)->get());
     }
 
-    /** @test */
-    public function user_can_update_book_status(): void
+    public function test_user_can_update_book_status(): void
     {
         $user = $this->makeUser();
         $item = ReadingList::create([
@@ -81,8 +76,7 @@ class ReadingListFeatureTest extends TestCase
         $this->assertDatabaseHas('reading_lists', ['id' => $item->id, 'status' => 'leyendo']);
     }
 
-    /** @test */
-    public function user_can_delete_book_from_list(): void
+    public function test_user_can_delete_book_from_list(): void
     {
         $user = $this->makeUser();
         $item = ReadingList::create([

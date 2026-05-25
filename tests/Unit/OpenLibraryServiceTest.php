@@ -18,8 +18,7 @@ class OpenLibraryServiceTest extends TestCase
         Cache::flush();
     }
 
-    /** @test */
-    public function it_returns_empty_result_on_empty_query_docs(): void
+    public function test_it_returns_empty_result_on_empty_query_docs(): void
     {
         Http::fake([
             'openlibrary.org/*' => Http::response(['docs' => [], 'numFound' => 0], 200),
@@ -31,8 +30,7 @@ class OpenLibraryServiceTest extends TestCase
         $this->assertCount(0, $result['docs']);
     }
 
-    /** @test */
-    public function it_parses_search_docs_correctly(): void
+    public function test_it_parses_search_docs_correctly(): void
     {
         $docs = [
             [
@@ -57,31 +55,27 @@ class OpenLibraryServiceTest extends TestCase
         $this->assertEquals(4.5, $parsed[0]['rating']);
     }
 
-    /** @test */
-    public function it_generates_cover_url_correctly(): void
+    public function test_it_generates_cover_url_correctly(): void
     {
         $url = $this->service->coverUrl(12345, 'M');
         $this->assertStringContainsString('12345', $url);
         $this->assertStringContainsString('-M.jpg', $url);
     }
 
-    /** @test */
-    public function it_returns_empty_string_for_null_cover(): void
+    public function test_it_returns_empty_string_for_null_cover(): void
     {
         $url = $this->service->coverUrl(null);
         $this->assertSame('', $url);
     }
 
-    /** @test */
-    public function it_handles_missing_author_gracefully(): void
+    public function test_it_handles_missing_author_gracefully(): void
     {
         $docs = [['key' => '/works/OL2W', 'title' => 'No Author Book']];
         $parsed = $this->service->parseDocs($docs);
         $this->assertEquals('Autor desconocido', $parsed[0]['author']);
     }
 
-    /** @test */
-    public function it_returns_empty_array_on_failed_http_response(): void
+    public function test_it_returns_empty_array_on_failed_http_response(): void
     {
         Http::fake([
             'openlibrary.org/*' => Http::response([], 500),
